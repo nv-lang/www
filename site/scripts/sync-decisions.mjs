@@ -86,6 +86,7 @@ async function fetchPublishedSlugs() {
 
 // Обзорные документы spec/<name>.ru.md -> /spec/<name>/
 const SPEC_DOCS = new Set([
+  'nova-spec', 'concurrency', 'modules', 'runtime',
   'overview', 'revolutionary',
   'syntax', 'effects', 'conversions', 'open-questions',
 ]);
@@ -204,7 +205,7 @@ function rewriteLinks(md, repoPath, dMap, anchors) {
       const hash = target.indexOf('#');
       const rawPath = hash >= 0 ? target.slice(0, hash) : target;
       const anchor = hash >= 0 ? target.slice(hash + 1) : '';
-      const dm = anchor.match(/^d(\d+)$/i);
+      const dm = anchor.match(/^(?:current-)?d(\d+)$/i);
 
       // ссылка-якорь на ту же страницу
       if (rawPath === '') {
