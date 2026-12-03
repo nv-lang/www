@@ -336,6 +336,13 @@ function stripSourceFrontmatter(text) {
   return (cut < 0 ? "" : after.slice(cut + 1)).replace(/^\s*\n/, "");
 }
 
+function stripSpecEditionNotes(text) {
+  return stripSourceFrontmatter(text).replace(
+    /^> (?:Русская и английская редакции имеют равную силу\.|The English and Russian editions carry equal authority\.|\*\*Informative translation; the Russian text is normative\.\*\*)[ \t]*\r?\n/gm,
+    '',
+  );
+}
+
 function frontmatter(repoPath, date) {
   const lines = ['---', `sourcePath: ${JSON.stringify(repoPath)}`];
   if (date) lines.push(`sourceDate: ${JSON.stringify(date.slice(0, 10))}`);
@@ -428,7 +435,7 @@ async function main() {
       frontmatter(f.path, dates[f.path]) + rewriteLinks(stripSourceFrontmatter(f.text), f.path, dMap, anchors), 'utf8');
   for (const f of specFiles)
     await writeFile(new URL(f.rel, SPEC_OUT),
-      frontmatter(f.path, dates[f.path]) + rewriteLinks(stripSourceFrontmatter(f.text), f.path, dMap, anchors), 'utf8');
+      frontmatter(f.path, dates[f.path]) + rewriteLinks(stripSpecEditionNotes(f.text), f.path, dMap, anchors), 'utf8');
   for (const f of docFiles)
     await writeFile(new URL(`${f.lang}/${f.slug}.md`, DOCS_OUT),
       frontmatter(f.path, dates[f.path]) + rewriteLinks(stripSourceFrontmatter(f.text), f.path, dMap, anchors), 'utf8');

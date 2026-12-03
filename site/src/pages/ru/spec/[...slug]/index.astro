@@ -45,9 +45,6 @@ const sourceUrl = sourcePath
         <a href="/ru/spec/">&#8592; Спецификация</a>
         <a href={ghUrl}>Источник на GitHub &#8599;</a>
       </div>
-      {!doc.equalAuthority && (
-        <p class="spec-lang-note">Нормативный текст спецификации. Английская страница — <a href={`/spec/${doc.slug}/`}>informative translation</a>.</p>
-      )}
       <article class="doc-content">
         <Content />
       </article>
