@@ -48,9 +48,7 @@ const sourceUrl = sourcePath
         <a href="/spec/">&#8592; Specification</a>
         <a href={ghUrl}>Source on GitHub &#8599;</a>
       </div>
-      {translated
-        ? <p class="spec-lang-note">Informative translation. The Russian text (<a href={`/ru/spec/${doc.slug}/`}>русский оригинал</a>) is normative.</p>
-        : <p class="spec-lang-note">This page is not translated yet — the normative Russian text is shown.</p>}
+      {!translated && <p class="spec-lang-note">This page is available in Russian.</p>}
       <article class="doc-content">
         <Content />
       </article>
