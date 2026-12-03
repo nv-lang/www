@@ -11,6 +11,14 @@ export interface SpecDoc {
 }
 
 export const SPEC_DOCS: SpecDoc[] = [
+  { id: 'nova-spec', slug: 'nova-spec', title: 'Спецификация языка Nova',
+    titleEn: 'Nova Language Specification', github: 'spec/nova-spec.ru.md', group: 'guide' },
+  { id: 'concurrency', slug: 'concurrency', title: 'Конкурентность',
+    titleEn: 'Concurrency', github: 'spec/concurrency.ru.md', group: 'guide' },
+  { id: 'modules', slug: 'modules', title: 'Модули',
+    titleEn: 'Modules', github: 'spec/modules.ru.md', group: 'guide' },
+  { id: 'runtime', slug: 'runtime', title: 'Семантика рантайма',
+    titleEn: 'Runtime semantics', github: 'spec/runtime.ru.md', group: 'guide' },
   { id: 'overview',       slug: 'overview',       title: 'Обзор языка',
     titleEn: 'Language overview',
     github: 'spec/overview.ru.md',       group: 'guide' },
