@@ -13,11 +13,11 @@ export async function getStaticPaths() {
   // Русская сторона: ВСЕГДА нормативный текст, без fallback.
   return SPEC_DOCS.map((doc) => ({
     params: { slug: doc.slug },
-    props: { entry: entries.find((e) => e.id === doc.id)!, doc, translated: false },
+    props: { entry: entries.find((e) => e.id === doc.id)!, doc },
   }));
 }
 
-const { entry, doc, translated } = Astro.props;
+const { entry, doc } = Astro.props;
 const title = doc.title;
 const { Content } = await render(entry);
 const ghUrl = `https://github.com/nv-lang/nova/blob/main/${doc.github}`;
@@ -45,7 +45,9 @@ const sourceUrl = sourcePath
         <a href="/ru/spec/">&#8592; Спецификация</a>
         <a href={ghUrl}>Источник на GitHub &#8599;</a>
       </div>
-      <p class="spec-lang-note">Нормативный текст спецификации. Английская страница — <a href={`/spec/${doc.slug}/`}>informative translation</a>.</p>
+      {!doc.equalAuthority && (
+        <p class="spec-lang-note">Нормативный текст спецификации. Английская страница — <a href={`/spec/${doc.slug}/`}>informative translation</a>.</p>
+      )}
       <article class="doc-content">
         <Content />
       </article>
